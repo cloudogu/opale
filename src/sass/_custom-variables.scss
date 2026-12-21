@@ -233,3 +233,37 @@ tr.tracker-7 .id>a::before {
     transform: none;
   }
 }
+
+// Helpdesk plugin: same small gravatar size and more spacing in journal headers
+
+.note-message-head {
+  // Right margins only, so a wrapped line starts flush with the text above
+
+  > *:not(:empty) {
+    margin-right: 8px;
+  }
+
+  img.gravatar {
+    width: 16px;
+    height: 16px;
+    margin: -2px 4px 0 0;
+  }
+
+  .separator {
+    margin-left: 4px;
+  }
+
+  .attachment > *:not(:last-child) {
+    margin-right: 4px;
+  }
+
+  .lined-text .contact {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+
+    img.gravatar {
+      margin: -2px 0 0;
+    }
+  }
+}
