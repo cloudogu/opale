@@ -206,3 +206,14 @@ tr.tracker-7 .id>a::before {
 .controller-issues.action-show .icon-email:not(:has(svg))::before {
   margin-right: 2px;
 }
+
+// Let long activity and search result titles wrap like normal text
+
+#activity dt.icon,
+#search-results dt.icon {
+  display: block;
+}
+
+#activity dt.icon .gravatar {
+  float: none;
+}
