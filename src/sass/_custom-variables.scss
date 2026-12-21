@@ -217,3 +217,19 @@ tr.tracker-7 .id>a::before {
 #activity dt.icon .gravatar {
   float: none;
 }
+
+// Journal headers (Redmine 6.1 markup): keep wrapped lines inside the bubble.
+
+.journal .journal-header .journal-info {
+  &:has(.gravatar, .avatar) {
+    margin-left: 0;
+  }
+
+  > img.gravatar,
+  > .avatar {
+    margin-top: variables.$line-height-computed - variables.$bubble-gravatar-size;
+    margin-left: -(variables.$bubble-gravatar-size + variables.$bubble-gravatar-space + variables.$bubble-padding-horizontal + 1px);
+    float: left;
+    transform: none;
+  }
+}
