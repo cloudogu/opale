@@ -206,3 +206,64 @@ tr.tracker-7 .id>a::before {
 .controller-issues.action-show .icon-email:not(:has(svg))::before {
   margin-right: 2px;
 }
+
+// Let long activity and search result titles wrap like normal text
+
+#activity dt.icon,
+#search-results dt.icon {
+  display: block;
+}
+
+#activity dt.icon .gravatar {
+  float: none;
+}
+
+// Journal headers (Redmine 6.1 markup): keep wrapped lines inside the bubble.
+
+.journal .journal-header .journal-info {
+  &:has(.gravatar, .avatar) {
+    margin-left: 0;
+  }
+
+  > img.gravatar,
+  > .avatar {
+    margin-top: variables.$line-height-computed - variables.$bubble-gravatar-size;
+    margin-left: -(variables.$bubble-gravatar-size + variables.$bubble-gravatar-space + variables.$bubble-padding-horizontal + 1px);
+    float: left;
+    transform: none;
+  }
+}
+
+// Helpdesk plugin: same small gravatar size and more spacing in journal headers
+
+.note-message-head {
+  // Right margins only, so a wrapped line starts flush with the text above
+
+  > *:not(:empty) {
+    margin-right: 8px;
+  }
+
+  img.gravatar {
+    width: 16px;
+    height: 16px;
+    margin: -2px 4px 0 0;
+  }
+
+  .separator {
+    margin-left: 4px;
+  }
+
+  .attachment > *:not(:last-child) {
+    margin-right: 4px;
+  }
+
+  .lined-text .contact {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+
+    img.gravatar {
+      margin: -2px 0 0;
+    }
+  }
+}
